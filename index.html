@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhartendra Kumar – GIS Data Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0A2E52;
+    --teal: #00AFAA;
+    --teal-light: #E0F5F4;
+    --teal-dark: #007A76;
+    --sand: #F5F2EC;
+    --ink: #1A1A1A;
+    --muted: #5A6472;
+    --border: #DCE1E8;
+    --white: #FFFFFF;
+    --tag-bg: #EBF8F7;
+    --tag-text: #005F5C;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 80px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 60px solid rgba(0,175,170,0.12);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 10%;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    border: 40px solid rgba(0,175,170,0.08);
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 860px; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+  }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-summary {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    max-width: 620px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .hero-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .hero-contact span { display: flex; align-items: center; gap: 8px; }
+  .hero-contact span::before { content: '◆'; color: var(--teal); font-size: 8px; }
+
+  /* ── NAV ── */
+  .nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+  }
+
+  .nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav a:hover { color: var(--navy); border-bottom-color: var(--teal); }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 64px 48px;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 40px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    border-top: 3px solid var(--teal);
+  }
+
+  .skill-card h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 12px;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .tag.highlight {
+    background: var(--teal);
+    color: white;
+    font-weight: 500;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .exp-meta { padding-top: 4px; }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .exp-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #9BA5B0;
+    margin-top: 4px;
+  }
+
+  .exp-role {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.75;
+  }
+
+  .exp-bullets { list-style: none; }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--ink);
+    padding: 5px 0 5px 20px;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 12px;
+    top: 7px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(10,46,82,0.1);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--teal);
+  }
+
+  .project-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 28px;
+    color: var(--teal-light);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .project-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .project-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  .project-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .project-tool {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    background: var(--sand);
+    color: var(--muted);
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .edu-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+  }
+
+  .edu-degree {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .edu-spec {
+    font-size: 13px;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .edu-inst {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .edu-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #9BA5B0;
+  }
+
+  .edu-badge {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  /* ── TOOLS TABLE ── */
+  .tools-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .tools-table tr { border-bottom: 1px solid var(--border); }
+  .tools-table tr:last-child { border-bottom: none; }
+
+  .tools-table td {
+    padding: 12px 0;
+    vertical-align: top;
+  }
+
+  .tools-table td:first-child {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--teal-dark);
+    width: 200px;
+    padding-top: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .tools-table td:last-child { color: var(--ink); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 32px 48px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  .footer strong { color: var(--teal); }
+
+  /* ── ANIM ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-inner > * { animation: fadeUp 0.5s ease both; }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.1s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.15s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.2s; }
+  .hero-inner > *:nth-child(5) { animation-delay: 0.25s; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 24px 40px; }
+    .section { padding: 48px 24px; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav { padding: 0 16px; overflow-x: auto; }
+    .nav a { padding: 14px 14px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">GIS Data Engineer &nbsp;/&nbsp; Geospatial Integration &nbsp;/&nbsp; Spatial ETL</p>
+    <h1>Bhartendra Kumar</h1>
+    <p class="hero-title">FME · ArcGIS · Python · PostgreSQL/PostGIS · Google Earth Engine</p>
+    <p class="hero-summary">
+      M.Tech from IIRS-ISRO with 2+ years building geospatial data pipelines, spatial databases, and automated ETL workflows. Experienced in bulk data ingestion, multi-source integration, hazard and risk mapping, and cloud-based GIS. Looking to bring that into large-scale location data engineering at HERE Technologies.
+    </p>
+    <div class="hero-contact">
+      <span>bhartendrasahu331@gmail.com</span>
+      <span>+91-7692923129</span>
+      <span>Gurugram, NCR, India</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Page sections">
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#stack">Tech Stack</a>
+</nav>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <p class="section-label">What I bring</p>
+  <h2 class="section-title">Core Competencies</h2>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h3>Data Engineering & ETL</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">FME</span>
+        <span class="tag highlight">Python ETL</span>
+        <span class="tag">GDAL</span>
+        <span class="tag">GeoPandas</span>
+        <span class="tag">Rasterio</span>
+        <span class="tag">ArcPy</span>
+        <span class="tag">Bulk ingestion</span>
+        <span class="tag">Data validation</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>GIS Platforms</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">ArcGIS Pro</span>
+        <span class="tag highlight">QGIS</span>
+        <span class="tag">GRASS</span>
+        <span class="tag">ENVI</span>
+        <span class="tag">Erdas Imagine</span>
+        <span class="tag">SNAP</span>
+        <span class="tag">Google Earth Engine</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Databases & Spatial SQL</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">PostgreSQL / PostGIS</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Spatial Analysis</h3>
+      <div class="skill-tags">
+        <span class="tag">Hazard mapping</span>
+        <span class="tag">Risk assessment</span>
+        <span class="tag">AHP modelling</span>
+        <span class="tag">Change detection</span>
+        <span class="tag">Interpolation</span>
+        <span class="tag">SAR processing</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Cloud & DevOps</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Google Earth Engine</span>
+        <span class="tag">Hoslinger</span>
+        <span class="tag highlight">GitLab / Git</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Agile</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>ML & Visualisation</h3>
+      <div class="skill-tags">
+        <span class="tag">Random Forest</span>
+        <span class="tag">SVM</span>
+        <span class="tag">Deep Learning</span>
+        <span class="tag">GeoServer / WMS / WFS</span>
+        <span class="tag">PowerBI</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience" style="background: white; max-width: 100%; padding: 64px 0;">
+  <div style="max-width: 920px; margin: 0 auto; padding: 0 48px;">
+    <p class="section-label">Where I've worked</p>
+    <h2 class="section-title">Work Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-period">Mar 2025 – Present</p>
+        <p class="exp-company">The Celestial Earth</p>
+        <p class="exp-location">Gurugram, India</p>
+      </div>
+      <div>
+        <h3 class="exp-role">GIS Engineer</h3>
+        <p class="exp-desc">Geospatial data engineering, pipeline automation, remote sensing, and spatial decision support — with applied work on climate finance projects in partnership with UNDP.</p>
+        <ul class="exp-bullets">
+          <li>Designed and executed spatial ETL pipelines in Python (GDAL, GeoPandas) and ArcPy to ingest, transform, and standardize large multi-source geospatial datasets</li>
+          <li>Built and maintained PostgreSQL/PostGIS spatial databases; enforced data quality, schema consistency, and metadata standards across vector and raster layers</li>
+          <li>Automated bulk data processing workflows to reduce manual steps and improve pipeline repeatability for ongoing data ingestion projects</li>
+          <li>Produced GIS dashboards and visualization tools integrated with WMS/WFS/REST APIs for operational decision support</li>
+          <li>Contributed to climate vulnerability assessments and a UNDP climate finance project in West Bengal through spatial data analysis and mapping</li>
+          <li>Performed coordinate system transformations, georeferencing, topology validation, and schema reconciliation on third-party incoming datasets</li>
+          <li>Used Google Earth Engine for cloud-scale satellite data processing and large-area spatial analysis tasks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-period">Apr 2024 – Feb 2025</p>
+        <p class="exp-company">ADRIN-ISRO</p>
+        <p class="exp-location">Hyderabad, India</p>
+      </div>
+      <div>
+        <h3 class="exp-role">Project Associate</h3>
+        <p class="exp-desc">Deep learning and satellite imagery — building automated pipelines for object detection, spatial data extraction, and containerised model deployment.</p>
+        <ul class="exp-bullets">
+          <li>Developed automated pipelines for object detection and classification from satellite imagery using deep learning; contributed to spatial feature extraction workflows</li>
+          <li>Containerized geospatial ML models with Docker for repeatable deployment — early exposure to DevOps-adjacent engineering practices relevant to data infrastructure</li>
+          <li>Processed and managed large remote sensing datasets; applied spatial data transformation techniques for multi-source imagery-based feature extraction</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <p class="section-label">Selected work</p>
+  <h2 class="section-title">Key Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <h3>Spatial ETL & Bulk Ingestion Pipelines</h3>
+      <p>Python-based ETL workflows to ingest, clean, transform, and load multi-source geospatial data into PostGIS databases. Handled CRS mismatches, schema conflicts, and data quality validation at scale.</p>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">GDAL</span>
+        <span class="project-tool">GeoPandas</span>
+        <span class="project-tool">PostGIS</span>
+        <span class="project-tool">ArcPy</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <h3>AHP Site Suitability Automation (Goa RE)</h3>
+      <p>Converted a manual multi-criteria spatial model into a fully automated, reproducible Python + ArcGIS pipeline for renewable energy site selection across the state of Goa.</p>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">ArcGIS</span>
+        <span class="project-tool">ArcPy</span>
+        <span class="project-tool">AHP</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <h3>Flood Assessment Using SAR Data</h3>
+      <p>Ingested and processed Sentinel-1 radar data for flood extent mapping. Applied spatial filtering, thresholding, and change detection to produce operational risk maps for affected areas.</p>
+      <div class="project-tools">
+        <span class="project-tool">Sentinel-1 SAR</span>
+        <span class="project-tool">SNAP</span>
+        <span class="project-tool">QGIS</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">GEE</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <h3>Drought & NDVI Monitoring</h3>
+      <p>Time-series satellite imagery workflows to compute vegetation and drought indices (NDVI, SPI) and spatial interpolation outputs for identifying and mapping drought-affected regions.</p>
+      <div class="project-tools">
+        <span class="project-tool">GEE</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">QGIS</span>
+        <span class="project-tool">Rasterio</span>
+        <span class="project-tool">IDW/Kriging</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">05</div>
+      <h3>Methane Hotspot Modelling (M.Tech Thesis)</h3>
+      <p>Processed and integrated WRF-GHG model outputs, satellite retrievals (TROPOMI/GOSAT), and ground station data for spatial analysis of CH4 emission hotspots over the Indian subcontinent.</p>
+      <div class="project-tools">
+        <span class="project-tool">WRF-GHG</span>
+        <span class="project-tool">CDO</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">GEE</span>
+        <span class="project-tool">ENVI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">06</div>
+      <h3>LULC Classification – Random Forest ML</h3>
+      <p>Supervised ML pipeline for land use/land cover classification from multi-spectral satellite imagery — data preprocessing, feature engineering, model training, and spatial output validation.</p>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">Random Forest</span>
+        <span class="project-tool">GEE</span>
+        <span class="project-tool">scikit-learn</span>
+        <span class="project-tool">ArcGIS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">07</div>
+      <h3>Groundwater Potential Zone Delineation</h3>
+      <p>GIS-based AHP weighted overlay model integrating 10+ spatial layers (geology, slope, land use, drainage) to delineate groundwater potential zones and validate against field observations.</p>
+      <div class="project-tools">
+        <span class="project-tool">ArcGIS</span>
+        <span class="project-tool">QGIS</span>
+        <span class="project-tool">AHP</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">PostGIS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">08</div>
+      <h3>Forest Fire Assessment (Sentinel-2)</h3>
+      <p>Pre- and post-fire change detection using Sentinel-2 data and GEE to map burn severity, estimate carbon stock loss, and assess atmospheric impact through spectral indices analysis.</p>
+      <div class="project-tools">
+        <span class="project-tool">Sentinel-2</span>
+        <span class="project-tool">GEE</span>
+        <span class="project-tool">Python</span>
+        <span class="project-tool">ML</span>
+        <span class="project-tool">QGIS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="education" style="background: white; max-width: 100%; padding: 64px 0;">
+  <div style="max-width: 920px; margin: 0 auto; padding: 0 48px;">
+    <p class="section-label">Academic background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+
+      <div class="edu-card">
+        <p class="edu-degree">M.Tech in Remote Sensing & GIS</p>
+        <p class="edu-spec">Specialisation: Marine & Atmospheric Sciences</p>
+        <p class="edu-inst">Indian Institute of Remote Sensing, ISRO (IIRS-ISRO), Dehradun</p>
+        <p class="edu-meta">August 2022 – April 2024</p>
+        <span class="edu-badge">CGPA: 8.11 / 10</span>
+      </div>
+
+      <div class="edu-card">
+        <p class="edu-degree">M.Sc in Environmental Sciences</p>
+        <p class="edu-spec">&nbsp;</p>
+        <p class="edu-inst">Pt. Ravishankar Shukla University, Raipur, Chhattisgarh</p>
+        <p class="edu-meta">June 2018 – July 2020</p>
+        <span class="edu-badge">71.75%</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack">
+  <p class="section-label">Full toolkit</p>
+  <h2 class="section-title">Technical Stack</h2>
+  <table class="tools-table" aria-label="Technical tools and software">
+    <tbody>
+      <tr>
+        <td>Data Engineering</td>
+        <td>FME, Python (GDAL, GeoPandas, Rasterio, Shapely, ArcPy), SQL, Pandas, NumPy</td>
+      </tr>
+      <tr>
+        <td>GIS Platforms</td>
+        <td>ArcGIS, ArcGIS Pro, QGIS, GRASS GIS, ENVI, Erdas Imagine, SNAP, Google Earth Engine</td>
+      </tr>
+      <tr>
+        <td>Databases</td>
+        <td>PostgreSQL / PostGIS, Oracle SQL, SQLite / SpatiaLite</td>
+      </tr>
+      <tr>
+        <td>Cloud & DevOps</td>
+        <td>Google Earth Engine, AWS (S3 / EC2 — basic), Docker, GitLab / Git</td>
+      </tr>
+      <tr>
+        <td>Web GIS & APIs</td>
+        <td>GeoServer, WMS, WFS, REST APIs, JavaScript (basic), HTML</td>
+      </tr>
+      <tr>
+        <td>ML & Analytics</td>
+        <td>Random Forest, SVM, Deep Learning (PyTorch / TensorFlow), scikit-learn, PowerBI</td>
+      </tr>
+      <tr>
+        <td>Project & Collab</td>
+        <td>JIRA, Confluence, Agile / Kanban, Visio, Microsoft Office</td>
+      </tr>
+      <tr>
+        <td>Languages</td>
+        <td>English (fluent), Hindi (native)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>Bhartendra Kumar</strong> &nbsp;·&nbsp; bhartendrasahu331@gmail.com &nbsp;·&nbsp; +91-7692923129 &nbsp;·&nbsp; Gurugram, India
+</footer>
+
+</body>
+</html>
